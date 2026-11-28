@@ -19,8 +19,15 @@ public class DispensingSnackState implements StateOfVendingMachine {
 
     @Override
     public void dispenseSnack() {
-        // The snack handler chain will complete the purchase in the next step.
-        System.out.println("Dispensing handler is not connected yet for "
-                + machine.getSelectedSnack().getName() + ".");
+        int balance = machine.getBalanceInCents();
+        if (machine.dispenseSelectedSnack()) {
+            int change = balance - machine.getSelectedSnack().getPriceInCents();
+            if (change > 0) {
+                System.out.println("Returning " + change + " cents in change.");
+            }
+        } else {
+            System.out.println("Refunding " + balance + " cents.");
+        }
+        machine.resetTransaction();
     }
 }

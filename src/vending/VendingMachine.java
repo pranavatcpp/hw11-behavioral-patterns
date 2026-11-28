@@ -4,12 +4,14 @@ import java.util.List;
 
 public final class VendingMachine {
     private final List<Snack> snacks;
+    private final SnackDispenser snackDispenser;
     private Snack selectedSnack;
     private int balanceInCents;
     private StateOfVendingMachine state;
 
     public VendingMachine(List<Snack> snacks) {
         this.snacks = List.copyOf(snacks);
+        this.snackDispenser = new SnackDispenser();
         this.selectedSnack = null;
         this.balanceInCents = 0;
         this.state = new IdleState(this);
@@ -44,6 +46,16 @@ public final class VendingMachine {
 
     void addMoney(int amountInCents) {
         balanceInCents = Math.addExact(balanceInCents, amountInCents);
+    }
+
+    boolean dispenseSelectedSnack() {
+        return snackDispenser.dispenseSnack(selectedSnack, balanceInCents);
+    }
+
+    void resetTransaction() {
+        selectedSnack = null;
+        balanceInCents = 0;
+        state = new IdleState(this);
     }
 
     public List<Snack> getSnacks() {
